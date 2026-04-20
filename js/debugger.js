@@ -1,5 +1,5 @@
-const attachDebugger = (tabId, timezone, locale, lat, lon) => {
-  if (timezone || locale || lat || lon) {
+const attachDebugger = (tabId, timezone, locale, languages, lat, lon) => {
+  if (timezone || locale || languages || lat || lon) {
     chrome.debugger.attach({ tabId: tabId }, '1.3', () => {
       if (!chrome.runtime.lastError) {
         if (timezone) {
@@ -40,6 +40,17 @@ const attachDebugger = (tabId, timezone, locale, lat, lon) => {
             'Emulation.setLocaleOverride',
             {
               locale,
+            }
+          )
+        }
+
+        if (languages) {
+          chrome.debugger.sendCommand(
+            { tabId: tabId },
+            'Emulation.setUserAgentOverride',
+            {
+              userAgent: navigator.userAgent,
+              acceptLanguage: languages,
             }
           )
         }

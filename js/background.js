@@ -10,7 +10,7 @@ chrome.runtime.onInstalled.addListener((details) => {
 })
 
 chrome.webNavigation.onBeforeNavigate.addListener((details) => {
-  chrome.storage.local.get(['timezone', 'locale', 'lat', 'lon'], (storage) => {
+  chrome.storage.local.get(['timezone', 'locale', 'languages', 'lat', 'lon'], (storage) => {
     chrome.debugger.getTargets((tabs) => {
       const currentTab = tabs.find((obj) => obj.tabId === details.tabId)
       if (!currentTab?.attached) {
@@ -18,6 +18,7 @@ chrome.webNavigation.onBeforeNavigate.addListener((details) => {
           details.tabId,
           storage.timezone,
           storage.locale,
+          storage.languages,
           storage.lat,
           storage.lon
         )

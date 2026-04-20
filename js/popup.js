@@ -13,6 +13,7 @@ const configurationSelect = document.querySelector(
 const locationsOptGroup = document.getElementById('locationsOptGroup')
 const timeZoneInput = document.querySelector('input[name="timeZone"]')
 const localeInput = document.querySelector('input[name="locale"]')
+const languagesInput = document.querySelector('input[name="languages"]')
 const latitudeInput = document.querySelector('input[name="latitude"]')
 const longitudeInput = document.querySelector('input[name="longitude"]')
 // const debuggerApiModeCheckbox = document.querySelector(
@@ -55,6 +56,7 @@ const handleConfigurationChange = () => {
       setInputs(
         ipData.timezone,
         countryLocales[ipData.countryCode],
+        countryLocales[ipData.countryCode],
         ipData.lat,
         ipData.lon
       )
@@ -64,6 +66,7 @@ const handleConfigurationChange = () => {
     if (selectedLocation) {
       setInputs(
         selectedLocation.timezone,
+        selectedLocation.locale,
         selectedLocation.locale,
         selectedLocation.lat,
         selectedLocation.lon
@@ -76,11 +79,12 @@ const handleConfigurationChange = () => {
   saveToStorage()
 }
 
-const clearInputs = () => setInputs('', '', '', '')
+const clearInputs = () => setInputs('', '', '', '', '')
 
-const setInputs = (timezone, locale, lat, lon) => {
+const setInputs = (timezone, locale, languages, lat, lon) => {
   timeZoneInput.value = timezone || ''
   localeInput.value = locale || ''
+  languagesInput.value = languages || ''
   latitudeInput.value = lat || ''
   longitudeInput.value = lon || ''
 }
@@ -91,6 +95,7 @@ const saveToStorage = async () => {
     configuration: configurationSelect.value,
     timezone: timeZoneInput.value || null,
     locale: localeInput.value || null,
+    languages: languagesInput.value || null,
     lat: parseFloat(latitudeInput.value) || null,
     lon: parseFloat(longitudeInput.value) || null,
     // useDebuggerApi: debuggerApiModeCheckbox.checked,
@@ -103,12 +108,13 @@ const loadFromStorage = async () => {
       'configuration',
       'timezone',
       'locale',
+      'languages',
       'lat',
       'lon',
       // 'useDebuggerApi',
     ])
     configurationSelect.value = storage.configuration || 'browserDefault'
-    setInputs(storage.timezone, storage.locale, storage.lat, storage.lon)
+    setInputs(storage.timezone, storage.locale, storage.languages, storage.lat, storage.lon)
     // debuggerApiModeCheckbox.checked = storage.useDebuggerApi || false
   } catch (error) {
     console.error('Error loading from storage:', error)
@@ -138,6 +144,7 @@ infoButton.addEventListener('click', () =>
 configurationSelect.addEventListener('change', handleConfigurationChange)
 timeZoneInput.addEventListener('input', handleInputChange)
 localeInput.addEventListener('input', handleInputChange)
+languagesInput.addEventListener('input', handleInputChange)
 latitudeInput.addEventListener('input', handleInputChange)
 longitudeInput.addEventListener('input', handleInputChange)
 // debuggerApiModeCheckbox.addEventListener('change', saveToStorage)
